@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate Listing Platform</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#f4f6f9;
+}
+
+header{
+background:#2c3e50;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+.container{
+width:90%;
+margin:auto;
+padding:20px;
+}
+
+.search-box{
+display:flex;
+gap:10px;
+margin-bottom:20px;
+flex-wrap:wrap;
+}
+
+.search-box input,
+.search-box select{
+padding:10px;
+flex:1;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-5px);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.card-content h3{
+margin-bottom:10px;
+}
+
+.price{
+color:green;
+font-size:20px;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+button{
+padding:10px 15px;
+background:#3498db;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:20px;
+width:400px;
+border-radius:10px;
+text-align:center;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:22px;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏠 Real Estate Listing Platform</h1>
+</header>
+
+<div class="container">
+
+<div class="search-box">
+<input type="text" id="search" placeholder="Search Property">
+<select id="typeFilter">
+<option value="All">All Types</option>
+<option value="Apartment">Apartment</option>
+<option value="Villa">Villa</option>
+<option value="House">House</option>
+</select>
+</div>
+
+<div class="card-container" id="propertyList"></div>
+
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<span class="close" onclick="closeModal()">&times;</span>
+<h2 id="title"></h2>
+<p id="location"></p>
+<h3 id="price"></h3>
+<p id="details"></p>
+</div>
+</div>
+
+<script>
+
+const properties = [
+{
+name:"Luxury Villa",
+type:"Villa",
+location:"Hyderabad",
+price:"₹1.5 Crore",
+details:"4 BHK Villa with Swimming Pool and Garden.",
+image:"https://images.unsplash.com/photo-1568605114967-8130f3a36994"
+},
+{
+name:"Modern Apartment",
+type:"Apartment",
+location:"Bangalore",
+price:"₹75 Lakhs",
+details:"3 BHK Apartment with Gym and Parking.",
+image:"https://images.unsplash.com/photo-1494526585095-c41746248156"
+},
+{
+name:"Family House",
+type:"House",
+location:"Chennai",
+price:"₹90 Lakhs",
+details:"Independent House with Spacious Backyard.",
+image:"https://images.unsplash.com/photo-1570129477492-45c003edd2be"
+},
+{
+name:"Premium Villa",
+type:"Villa",
+location:"Vizag",
+price:"₹2 Crore",
+details:"Luxury Villa near Beach.",
+image:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750"
+}
+];
+
+const propertyList=document.getElementById("propertyList");
+
+function displayProperties(data){
+propertyList.innerHTML="";
+
+data.forEach((p,index)=>{
+propertyList.innerHTML+=`
+<div class="card">
+<img src="${p.image}">
+<div class="card-content">
+<h3>${p.name}</h3>
+<p>${p.location}</p>
+<p class="price">${p.price}</p>
+<button onclick="showDetails(${index})">View Details</button>
+</div>
+</div>
+`;
+});
+}
+
+function showDetails(index){
+document.getElementById("modal").style.display="flex";
+document.getElementById("title").innerText=properties[index].name;
+document.getElementById("location").innerText="Location: "+properties[index].location;
+document.getElementById("price").innerText=properties[index].price;
+document.getElementById("details").innerText=properties[index].details;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+document.getElementById("search").addEventListener("keyup",filterData);
+document.getElementById("typeFilter").addEventListener("change",filterData);
+
+function filterData(){
+const search=document.getElementById("search").value.toLowerCase();
+const type=document.getElementById("typeFilter").value;
+
+const filtered=properties.filter(p=>
+(p.name.toLowerCase().includes(search) ||
+p.location.toLowerCase().includes(search))
+&&
+(type==="All" || p.type===type)
+);
+
+displayProperties(filtered);
+}
+
+displayProperties(properties);
+
+</script>
+
+</body>
+</html>
